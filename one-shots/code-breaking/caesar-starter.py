@@ -25,6 +25,22 @@ def run_tests(tests):
 # TEST CASES
 # ============================================================
 
+shift_lower_tests = [
+    ("'a' shifted by 1 should give 'b'", lambda: shift_lower('a', 1), 'b'),
+    ("'z' shifted by 1 should wrap to 'a'", lambda: shift_lower('z', 1), 'a'),
+    ("'a' shifted by -1 should wrap to 'z'", lambda: shift_lower('a', -1), 'z'),
+    ("'a' shifted by 0 should stay 'a'", lambda: shift_lower('a', 0), 'a'),
+    ("'a' shifted by 26 should return to 'a'", lambda: shift_lower('a', 26), 'a'),
+]
+
+shift_upper_tests = [
+    ("'A' shifted by 1 should give 'B'", lambda: shift_upper('A', 1), 'B'),
+    ("'Z' shifted by 1 should wrap to 'A'", lambda: shift_upper('Z', 1), 'A'),
+    ("'A' shifted by -1 should wrap to 'Z'", lambda: shift_upper('A', -1), 'Z'),
+    ("'A' shifted by 0 should stay 'A'", lambda: shift_upper('A', 0), 'A'),
+    ("'A' shifted by 26 should return to 'A'", lambda: shift_upper('A', 26), 'A'),
+]
+
 shift_letter_tests = [
     ("'a' shifted by 1 should give 'b'", lambda: shift_letter('a', 1), 'b'),
     ("'z' shifted by 1 should wrap to 'a'", lambda: shift_letter('z', 1), 'a'),
@@ -70,6 +86,65 @@ decrypt_tests = [
 # SUBPROGRAMS
 # ============================================================
 
+def shift_lower(letter, shift):
+    """
+    Procedure:
+        shift_lower
+    Parameters:
+        letter, a string
+        shift, an integer
+    Purpose:
+        Perform a Caesar shift on a lowercase letter.
+    Product:
+        shifted_letter, a string
+    Preconditions:
+        letter is a string of length 1
+        letter is in the range [a-z]
+    Postconditions:
+        shifted_letter has length 1
+        shifted_letter is in the range [a-z]
+        shifted_letter is shift letters ahead of letter in the alphabet,
+            treating the alphabet as circular (so the letter after z is a,
+            and the letter before a is z)
+    """
+    # TODO: implement this.
+    #
+    # Hints:
+    #   - ord(letter) gives you the character's numeric code; chr(number)
+    #     converts a number back into a character.
+    #   - ord('a') is a useful reference point for working out a
+    #     letter's position in the alphabet (0-25).
+    #   - Python's % operator already wraps negative numbers around
+    #     correctly, e.g. -1 % 26 gives 25, not -1. You shouldn't need
+    #     any special handling for negative shifts beyond using %.
+    pass
+
+def shift_upper(letter, shift):
+    """
+    Procedure:
+        shift_upper
+    Parameters:
+        letter, a string
+        shift, an integer
+    Purpose:
+        Perform a Caesar shift on an uppercase letter.
+    Product:
+        shifted_letter, a string
+    Preconditions:
+        letter is a string of length 1
+        letter is in the range [A-Z]
+    Postconditions:
+        shifted_letter has length 1
+        shifted_letter is in the range [A-Z]
+        shifted_letter is shift letters ahead of letter in the alphabet,
+            treating the alphabet as circular (so the letter after Z is A,
+            and the letter before A is Z)
+    """
+    # TODO: implement this using the same approach as shift_lower(), but
+    #       for uppercase letters. ord('A') is your reference point this
+    #       time instead of ord('a').
+    pass
+
 def shift_letter(letter, shift):
     """
     Procedure:
@@ -94,15 +169,9 @@ def shift_letter(letter, shift):
     """
     # TODO: implement this.
     #
-    # Hints:
-    #   - ord(letter) gives you the character's numeric code; chr(number)
-    #     converts a number back into a character.
-    #   - ord('a') and ord('A') are useful reference points for working
-    #     out a letter's position in the alphabet (0-25), regardless of
-    #     case.
-    #   - Python's % operator already wraps negative numbers around
-    #     correctly, e.g. -1 % 26 gives 25, not -1. You shouldn't need
-    #     any special handling for negative shifts beyond using %.
+    # Hint: check whether letter is uppercase or lowercase, then call
+    # shift_upper() or shift_lower() accordingly. This subprogram doesn't
+    # need to do any shifting itself — that's already been handled.
     pass
 
 def is_letter(character):
@@ -138,14 +207,14 @@ def shift_string(text, shift):
         text, a string
         shift, an integer
     Purpose:
-        # TODO: describe what this function does, in your own words.
+        TODO: describe what this function does, in your own words.
     Product:
         shifted_text, a string
     Preconditions:
-        # TODO: what must be true about `text` and `shift`? Think about
+        TODO: what must be true about `text` and `shift`? Think about
         #       what shift_letter needs
     Postconditions:
-        # TODO: what must be true about `shifted_text`, in terms of
+        TODO: what must be true about `shifted_text`, in terms of
         #       `text` and `shift`?
     """
     # TODO: implement this.
@@ -164,13 +233,13 @@ def encrypt(text, shift):
         text, a string
         shift, an integer
     Purpose:
-        # TODO
+        TODO
     Product:
         ciphertext, a string
     Preconditions:
-        # TODO
+        TODO
     Postconditions:
-        # TODO
+        TODO
     """
     # TODO: implement this using shift_string.
     pass
@@ -184,13 +253,13 @@ def decrypt(ciphertext, shift):
         ciphertext, a string
         shift, an integer — the same shift originally used to encrypt it
     Purpose:
-        # TODO
+        TODO
     Product:
         text, a string
     Preconditions:
-        # TODO
+        TODO
     Postconditions:
-        # TODO — what should be true about decrypt(encrypt(text, shift), shift)?
+        TODO — what should be true about decrypt(encrypt(text, shift), shift)?
     """
     # TODO: implement this using shift_string.
     pass
@@ -198,17 +267,17 @@ def decrypt(ciphertext, shift):
 def main():
     """
     Procedure:
-        # TODO
+        TODO
     Parameters:
-        # TODO
+        TODO
     Purpose:
-        # TODO
+        TODO
     Product:
-        # TODO
+        TODO
     Preconditions:
-        # TODO
+        TODO
     Postconditions:
-        # TODO
+        TODO
     """
     print("Caesar Cipher")
     print("1. Encrypt")
@@ -224,6 +293,8 @@ def main():
 # MAIN PROGRAM
 # ============================================================
 
+# run_tests(shift_lower_tests)
+# run_tests(shift_upper_tests)
 # run_tests(shift_letter_tests)
 # run_tests(is_letter_tests)
 # run_tests(shift_string_tests)
