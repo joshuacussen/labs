@@ -8,7 +8,7 @@ this file.
 from stack_base import Stack
 
 
-class SuppliedStack(Stack):
+class ExampleStack(Stack):
     def __init__(self, p_max_size):
         self.__max_size = p_max_size
         self.__items = []

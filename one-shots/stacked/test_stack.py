@@ -8,13 +8,13 @@ not need to change anything else in this file.
 import unittest
 
 # Change ONLY this line to test a different stack
-from supplied_stack import SuppliedStack as ChosenStack
+from example_stack import ExampleStack as StackImplementation
 
 
 class TestStack(unittest.TestCase):
     def setUp(self):
         # Every test starts with a new, empty stack with a maximum size of 3
-        self.stack = ChosenStack(3)
+        self.stack = StackImplementation(3)
 
     def fill(self, *items):
         for item in items:

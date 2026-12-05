@@ -5,10 +5,10 @@ Predict the output before you run the program. You do not need to edit
 this file.
 """
 
-from supplied_stack import SuppliedStack
+from example_stack import ExampleStack
 from my_stack import MyStack
 
-stacks = [SuppliedStack(2), MyStack(3), SuppliedStack(4)]
+stacks = [ExampleStack(2), MyStack(3), ExampleStack(4)]
 
 for stack in stacks:
     try:

@@ -1,7 +1,7 @@
 """
 Your own stack, for you to complete.
 
-It must behave in exactly the same way as the supplied stack, but you
+It must behave in exactly the same way as the example stack, but you
 write the code yourself. Each method contains only pass until you
 replace it.
 """

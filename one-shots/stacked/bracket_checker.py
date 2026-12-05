@@ -9,7 +9,7 @@ several examples and show which pass and which fail.
 import unittest
 
 # Change ONLY this line to use a different stack
-from supplied_stack import SuppliedStack as ChosenStack
+from example_stack import ExampleStack as StackImplementation
 
 
 def is_balanced(text, stack):
@@ -19,7 +19,7 @@ def is_balanced(text, stack):
 # Tests - do not change
 class TestIsBalanced(unittest.TestCase):
     def setUp(self):
-        self.stack = ChosenStack(50)
+        self.stack = StackImplementation(50)
 
     def test_brackets_around_other_characters(self):
         self.assertIs(is_balanced("(a + b) * c", self.stack), True)

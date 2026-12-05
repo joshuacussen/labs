@@ -5,9 +5,9 @@ Read the code and predict each line of output before you run it. You do
 not need to edit this file.
 """
 
-from supplied_stack import SuppliedStack
+from example_stack import ExampleStack
 
-stack = SuppliedStack(3)
+stack = ExampleStack(3)
 print(stack.is_empty())
 stack.push("A")
 stack.push("B")
